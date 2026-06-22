@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: auto;
+  background-color: #000;
+}
+
+html,
+body {
+  overflow-x: clip;
+  min-height: 100%;
+  background-color: #000;
+}
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 0, 0, 0;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 14 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 14 100% 50%;
+    --radius: 0.5rem;
+
+    --crimson: #B30000;
+    --molten-orange: #FF4500;
+    --fiery-gold: #FFA500;
+    --ember-glow: rgba(255, 69, 0, 0.6);
+    --fire-core: rgba(255, 165, 0, 0.9);
+  }
+}
+
+@keyframes ember-float {
+  0%, 100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(20px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes smoke-drift {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.1;
+  }
+  100% {
+    transform: translateY(-50vh) translateX(-30px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+    filter: blur(20px);
+  }
+  50% {
+    opacity: 0.8;
+    filter: blur(30px);
+  }
+}
+
+@keyframes rune-flicker {
+  0%, 100% {
+    opacity: 0.6;
+    text-shadow: 0 0 10px var(--molten-orange), 0 0 20px var(--crimson);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 20px var(--molten-orange), 0 0 40px var(--crimson), 0 0 60px var(--fiery-gold);
+  }
+}
+
+@keyframes flame-dance {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+  }
+  25% {
+    transform: scaleY(1.1) scaleX(0.95);
+  }
+  50% {
+    transform: scaleY(0.95) scaleX(1.05);
+  }
+  75% {
+    transform: scaleY(1.05) scaleX(0.98);
+  }
+}
+
+@keyframes heat-distortion {
+  0%, 100% {
+    transform: skewX(0deg) scaleY(1);
+  }
+  25% {
+    transform: skewX(0.5deg) scaleY(1.01);
+  }
+  50% {
+    transform: skewX(-0.5deg) scaleY(0.99);
+  }
+  75% {
+    transform: skewX(0.3deg) scaleY(1.005);
+  }
+}
+
+@keyframes loading-smoke {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 165, 0, 0.1);
+}
+
+.fire-glow {
+  box-shadow:
+    0 0 20px rgba(255, 69, 0, 0.3),
+    0 0 40px rgba(179, 0, 0, 0.2),
+    0 0 60px rgba(255, 140, 0, 0.1);
+}
+
+.text-fire {
+  background: linear-gradient(
+    180deg,
+    var(--fiery-gold) 0%,
+    var(--molten-orange) 50%,
+    var(--crimson) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-fire-animate {
+  background: linear-gradient(
+    180deg,
+    var(--fiery-gold) 0%,
+    var(--molten-orange) 50%,
+    var(--crimson) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.border-fire {
+  border-image: linear-gradient(
+    180deg,
+    var(--fiery-gold) 0%,
+    var(--molten-orange) 50%,
+    var(--crimson) 100%
+  ) 1;
+}
+
+.rune-glow {
+  animation: rune-flicker 3s ease-in-out infinite;
+}
+
+.heat-distortion {
+  animation: heat-distortion 0.5s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--fiery-gold), var(--crimson));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--molten-orange), var(--crimson));
+}
+
+::selection {
+  background: rgba(255, 69, 0, 0.3);
+  color: #fff;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.6s ease-out forwards;
+}
+
+.animate-draw-line {
+  animation: draw-line 2s ease-out forwards;
+}
